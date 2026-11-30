@@ -1,1 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earth Sciences Project | The Dalles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <!-- needs work: -->
+  <link href="./rain_climate_post_files/css2" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fff;
+      --special: #ffffff;
+      --divider-color: #4e79a7; /*Main color for graphing!!*/
+      --ink: #111;
+      --muted: #5a5a5a;
+      --line: #d8d8d8;
+      --soft: #f4f4f4;
+      --measure: 760px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
+      font-size: 17px; line-height: 1.65; font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    a:hover { text-decoration-thickness: 2px; }
+    .page { max-width: 1080px; margin: 0 auto; padding: 0 34px; }
+    .masthead {
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      border-bottom: 1px solid var(--ink); padding: 20px 0 12px;
+      font-size: 12px; line-height: 1.3; text-transform: uppercase; letter-spacing: .12em;
+      font-weight: 600;
+    }
+    .masthead .right { color: var(--muted); text-align: right; }
+    .hero { padding: 0px 0 46px; border-bottom: 1px solid var(--line); }
+    .kicker {
+      margin: 0 0 18px; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .16em; font-weight: 700;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 850px; margin-bottom: 22px; font-size: clamp(42px, 6vw, 82px);
+      line-height: .98; letter-spacing: -.035em; font-weight: 600;
+    }
+    .dek { max-width: 680px; font-size: 22px; line-height: 1.38; font-weight: 300; }
+    .hero-meta {
+      display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 30px;
+      font-size: 12px; text-transform: uppercase; letter-spacing: .09em; color: var(--muted);
+    }
+    .layout { display: grid; gap: 64px; padding: 46px 0 80px; }
+    article { min-width: 0; }
+    .section { margin: 0 0 48px; }
+    .section-label {
+      display: block; padding-top: 9px; border-top: 2px solid var(--divider-color);
+      margin-bottom: 17px; font-size: 11px; line-height: 1.4; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .14em;
+    }
+    h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.02em; font-weight: 600; margin-bottom: 17px; }
+    h3 { font-size: 20px; line-height: 1.2; font-weight: 600; margin: 25px 0 8px; }
+    p { margin-bottom: 16px; }
+    .lead { font-size: 20px; line-height: 1.5; font-weight: 300; }
+    .small { font-size: 14px; line-height: 1.5; color: var(--muted); }
+    .figure { margin: 26px 0 22px; }
+    .figure iframe { display: block; width: 100%; height: 535px; border: 1px solid var(--special);}
+    figcaption { padding-top: 9px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+    .note { padding: 17px 19px; border: 1px solid var(--ink); margin: 22px 0; }
+    .note strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 6px; }
+    .note p:last-child { margin-bottom: 0; }
+    .method-list { padding-left: 22px; }
+    .method-list li { padding-left: 5px; margin: 0 0 9px; }
+    .metadata { border-top: 1px solid var(--line); }
+    .metadata div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .metadata dt { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    .metadata dd { margin: 3px 0 0; font-size: 15px; line-height: 1.45; }
+    aside { font-size: 14px; line-height: 1.5; color: var(--muted); }
+    aside h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--ink); margin-bottom: 12px; }
+    aside ul { padding-left: 17px; }
+    aside li { margin-bottom: 9px; }
+    .reference { padding-left: 22px; }
+    .reference li { padding-left: 4px; margin-bottom: 12px; overflow-wrap: anywhere; }
+    footer { border-top: 1px solid var(--ink); padding: 18px 0 30px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; }
+    .status { display: inline-block; border: 1px solid var(--ink); padding: 3px 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    @media (max-width: 800px) {
+      .page { padding: 0 20px; }
+      .hero { padding: 54px 0 34px; }
+      .layout { grid-template-columns: 1fr; gap: 20px; padding-top: 34px; }
+      aside { border-top: 1px solid var(--ink); padding-top: 20px; }
+      .figure iframe { height: 560px; }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 16px; }
+      .page { padding: 0 16px; }
+      .masthead { font-size: 10px; }
+      .dek { font-size: 19px; }
+      h2 { font-size: 27px; }
+      .figure iframe { height: 500px; }
+      footer { flex-direction: column; gap: 5px; }
+    }
+    @media print {
+      .page { max-width: none; padding: 0; }
+      .hero { padding-top: 35px; }
+      .layout { display: block; }
+      aside { margin-top: 40px; }
+      .figure iframe { height: 500px; }
+    }
+  </style>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" async></script>
+  <link rel="icon" type="svg" href="/assets/icons/favicon.svg">
+</head>
+<body>
+  <div class="page">
+    <div class="masthead">
+      <div>EARTH SCIENCES PROJECTS / dNDVI in The Dalles</div>
+      <div class="right">The Dalles, OR</div>
+    </div>
 
+    <!-- no class assigned, might change later? was using hero, but spacing and bottom line ended up being more visually challenging than helpful -->
+    <header class="">
+      <img src="https://asa-pao.github.io/assets/imgs/dallesgg.webp" style="width:100%">
+      <div style="height: 25px;"></div>
+      <h1>Changes in NDVI in The Dalles, Oregon</h1>
+      <p class="dek">
+        A simple analysis of long-term changes in NDVI in The Dalles, Oregon.
+      </p>
+      <div class="hero-meta">
+        <span>The Dalles, OR</span>
+        
+      </div>
+    </header>
+
+    <div class="layout">
+      <article>
+        <section class="section" id="question">
+          <span class="section-label">Research question</span>
+          <h2>Are secret Google data centers in The Dalles affecting local vegetation?</h2>
+          <p>
+            This project began with the question of how agriculture or vegetation might be changing, and what might be driving those changes. Recent concerns have been raised around the environmental effects of data centers, with some articles covering companies' shift to build on tribal lands (<a href="https://www.nytimes.com/2026/07/09/us/data-centers-native-american-tribes.html">Chen & Kalifa, 2026</a>).
+          </p>
+          <figure class="figure">
+            <img src="https://asa-pao.github.io/assets/imgs/us_broad.webp" style="width:100%">
+            <figcaption>
+              Image 1. Broad view of the U.S., highlighting <a href="https://catalog.data.gov/dataset/tiger-line-shapefile-2025-nation-u-s-american-indian-tribal-subdivision-aits">Tribal land</a>. Dots are <a href="https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909">data centers</a>.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="https://asa-pao.github.io/assets/imgs/pnw.webp" style="width:100%">
+            <figcaption>
+              Image 2. View of the Northwest, highlighting <a href="https://catalog.data.gov/dataset/tiger-line-shapefile-2025-nation-u-s-american-indian-tribal-subdivision-aits">Tribal land</a>. Dots are <a href="https://experience.arcgis.com/experience/5a4d072ad01449bba5698a80103fb909">data centers</a>.
+            </figcaption>
+          </figure>
+          <p>
+            The first thought that came to mind after reading the article was, is this affecting the local tribes where I'm from? The land I call 'home' has belonged to many tribes for over 11,000 years, from the Chinookan- to Sahaptin- to Lushootseed-speaking regions of the NW (<a href="https://www.confluenceproject.org/library-post/tribes-of-the-columbia-river-system/">Confluence Project</a>; <a href="https://indians.org/tribal-directory-northwest-indian-tribes.html">Indians</a>). For years, I had heard rumors of AWS and Google data centers being developed in the region from the Columbia River Gorge to the southern part of the John Day River with no real location ever known. Within this region, the goverment recognizes some parcels of land belonging to the <a href= "https://warmsprings-nsn.gov/">Confederated Tribes of Warm Springs</a> (Wasco, Tenino, and Northern Paiute) and the <a href="https://yakama.com/">Yakama Nation</a> (Kah-milt-pah, Klickitat, Klinquit, Kow-was-say-ee, Li-ay-was, Oche-chotes, Palouse, Pisquose, Se-ap-cat, Shyiks, Skinpah, Wenatshapam, Wishram, and Yakama), but these parcels are scattered and small. This raised the question of how data centers in the Gorge (Google's secret ones specifically) might be affecting the land around the Columbia River (Nch'i-Wána or great river)? How might big corporations like Google, Lockheed Martin, AWS, and others be changing the geography of this sacred land?
+          </p>
+          <figure class="figure">
+          <p>
+            I started with the maps above, eventually narrowing my focus to look at The Dalles, OR. After this, I began inspecting the exact locations of these data centers, which was somewhat easy but tricky to track. Google does acknowledge these data centers (now) as seen below:
+          </p>
+            <img src="https://asa-pao.github.io/assets/imgs/google_dalles.webp" style="width:100%">
+            <figcaption>
+              Image 3. Google's <a href="https://datacenters.google/locations/oregon/">web page</a> on The Dalles, OR.
+            </figcaption>
+          </figure>
+          <p>
+          
+            This said, much of their initial development was deemed as "high-risk" investments. As such, Google used subsidiary LLCs to hide scouting, city negotiations, and land purchases (1,2). These LLCs seemed to be managed by a CSC Global or Corporation Services Company, based in Delaware. Interestingly, Google's parent company Alphabet is based in Delaware and Google is classifed as a Delaware LLC. The subsidary companies, Moraine Industries LLC and Design LLC, were both Delaware LLCs with registered agents belonging to CSC Global or sharing the address as CSC Global buildings. The first few managers of Design and Moraine Industries have unknown ties to Google. However, in recent years (starting around 2007), the managers appeared to be tied to Google's Finance & Accounting departments (Cesare Cremona, Vincent Toolan, Gabor Turschl, etc.). The managers only held their position in these LLCs for a short period of time, approximately two to four years. The taxlots in the Dalles reflected this:
+          </p>
+          <figure class="figure">
+            <iframe src="https://asa-pao.github.io/assets/maps/google_maps.html" title="Topographic map of Mt. Rainier and the NOAA Paradise station" loading="lazy"></iframe>
+            <figcaption>
+              Figure 1. Topographic Map of the Google-owned taxlots.
+            </figcaption>
+          </figure>
+          <figure class="figure">
+            <object data="https://asa-pao.github.io/assets/Document2021-5367.pdf" type="application/pdf" width="100%" height=600px>
+              <p><a href="https://public.co.wasco.or.us/DigitalResearchRoomPublic/DocumentImage/2021-005367?year=2021&itemId=5367">Link if broken</a></p>
+            </object>
+            <figcaption>
+              Image 4. City infrastructure agreement document with Moraine Industries, LLC and Design, LLC. More records can be found <a href="https://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=29849098&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA">here</a>.
+            </figcaption>
+          </figure>
+          
+          <p>
+            As the document and map suggests, these centers are situated right next to the Columbia River. Statements by The Dalles seem standard, other than the fact that their website features many AI-generated images and infographics, potentially suggesting bias or misinformation:
+            <br><br>
+            Links on Design, LLC and Moraine Industries:
+          </p>
+          <ol>            
+            <li><a href="https://records.sos.state.or.us/ORSOSCMSearch/Search/RecordViewer.aspx?uri=11218555">Design, LLC Registration (FLLC)</a></li>
+            <li><a href="https://www.cscglobal.com/cscglobal/home/">CSC Global Homepage</a>"
+            <li><a href="https://public.co.wasco.or.us/DigitalResearchRoomPublic/DocumentImage/2021-005367?year=2021&itemId=5367">Agreement with The Dalles</a></li>
+            <li><a href="https://www.the-independent.com/arts-entertainment/books/reviews/tubes-behind-the-scenes-at-the-internet-by-andrew-blum-7873068.html">Andrew Blum's Book, The Independent</a></li>
+            <li><a href="https://www.oregonlive.com/silicon-forest/2026/04/more-oregon-water-for-googles-data-centers-more-concern-over-secrecy.html">Water Usage, the Oregonian</a></li>
+          </ol>
+          
+        </section>
+
+        <section class="section" id="data">
+          <span class="section-label">About the Data</span>
+          <h2>Preparation</h2>
+          <p>This study pulls MODIS MOD13Q1 250m 16-day NDVI observations for for The Dalles from NASA's APPears API to build a July NDVI composite from 2001 to 2022. It should be noted that this project stores NDVI values as intergers scaled by 10,000 (instead of the -1 to 1 standard scale). APPears returned 66 composites.</p>
+          <p>Defining the study area and selecting the relevant polygons was tricky. The Dalles is industrial surrounded by the Columbia River Gorge's wildlife, naturally city expansion over the 21 year period would lower NDVI values. Examining solely the river would also have its shortcomings: higher vegetation could mean high algae which could be a side effect of water usage, the opposite as well. After much contemplation, this project examines an in and out comparison with in set to the perimiter of the City of The Dalles, and out as the outside area limited to the NDVI bounding box. Observe the brief overview of the data used below:</p>
+          <dl class="metadata">
+            <div><dt>Dataset/Source</dt><dd>NASA MODIS MOD13Q1 250m: 16-day</dd></div>
+            <div><dt>Location</dt><dd>The Dalles, OR</dd></div>
+            <div><dt>Field Explored</dt><dd>Normalized Difference Vegetation Index (NDVI)</dd></div>
+            <div><dt>Temporal Range</dt><dd>2001 - 2022, July</dd></div>
+            
+          </dl>
+        </section>
+
+        <section class="section" id="method">
+          <span class="section-label">Methods</span>
+          <h2>Approach and Analysis</h2>
+          <ol>
+            <li>NDVI Change map</li>
+            <li>Difference over time</li>
+          </ol> 
+          <p>
+            Composites dated in July were only kept, which leaves about two per year (starting around July 12 and July 28). For each zone and year, pixels across both composites were averaged to get one mean July NDVI value. Next, both series were plotted from 2001 to 2022 (Figure 2) and their difference (outside − inside) to see whether the gap between the city and its surroundings changed over time.
+          </p>
+        </section>
+
+
+        <!-- figure 2-->
+        <section class="section" id="limits">
+          <span class="section-label">Results</span>
+          <h2>Findings + Discussion</h2>
+          <figure class="figure">
+            <iframe src="https://asa-pao.github.io/assets/maps/graph_inout.html" title="NDVI IN and OUT graph" loading="lazy" style="width:100%; height:305px;"></iframe>
+            <figcaption>
+              Figure 2. A graph of annual NDVI over time, 2001-2022. IN is defined as within The Dalles, OUT is defined as outside The Dalles.
+            </figcaption>
+          </figure>
+
+          <!--text sub figure 2-->
+          <p>Figure 2 (above) shows inconclusive results. Both lines are consistent, match hypotheses, and show no statistically significant rate of change. Observe the map below (Figure 3):</p>
+          <figure class="figure">
+            <iframe src="https://asa-pao.github.io/assets/maps/dalles_dndvimap_full.html" title="" loading="lazy" style="width:100%; height:690px;"></iframe>
+            <figcaption>
+              Figure 3. A map of NDVI changes, 2001-2022.
+            </figcaption>
+          </figure>
+          <p>
+            Similarly to Figure 2, the results are inconclusive. The darker values appeared where expected, and the development of the 2006 Google Data Center does not seem to have affected vegetation in any clear way. However, the southern of the two Google-owned parcels on the Columbia River might suggest some loss in vegetation to development. This said, it's hard (at 250m) to separate shoreline from water and year-to-year river bed changes could be at play. At this resolution and limited to NDVI alone, it is to hard to make any conclusive results and separate the effects from rivers, data centers, weather/seasonality, or simply growth in The Dalles, OR.
+          </p>
+        </section>
+
+        <section class="section" id="next">
+          <span class="section-label">Limitations</span>
+          <h2>Uncertainty + Questions + Next Steps</h2>
+          <p>It's never great to get inconclusive results and have an incredible amount of limitations. Some of them here include:</p>
+            <ul class="method-list">
+              <li><strong>Resolution:</strong> limitations with the assumptions that can be made from 250m pixels</li>
+              <li><strong>Accuracy:</strong> accuracy of NDVI readings, possible effects from environment influencing readings (water, seasonality, etc.)</li>
+              <li><strong>Parcel ID:</strong> this project didn't track property outside of Design and Moraine Industries, or temporal changes in ownership, etc.</li>
+              <li><strong>July:</strong> The Dalles is often quite dry in during the summer months. NDVI might be limited here and not be able to recognize other influences such as heat output or water usage</li>
+              <li><strong>Masking:</strong> No masking was performed, so cloud cover and other atmospheric conditions could affect NDVI readings</li>
+          </ul>
+          <p>Switching to Sentinel-2 L2A 10m Resolution would be far superior and be able to give better, more comprehensive reading. Analyzing the parcels directly may also be helpful, including tracking changes in land development. Finally, bringing in more data might paint a more complete picture. This could include PRISM weather data, or water usage (Design, LLC spends roughly $400 million in taxes primarily for water usage).</p>
+          <br> <br>
+        </section>
+
+        <section class="section" id="references">
+          <span class="section-label">Sources</span>
+          <h2>Data + References</h2>
+          <ol class="reference">
+            <li>NASA and USGS. AppEEARS. appeears.earthdatacloud.nasa.gov.</li>
+            <li>ORMS and Oregon Secretary of State. Oregon Records Management Solution. records.sos.state.or.us/ORSOSWebDrawer/Search. </li><li>
+              Rogoway, Mike. “More Oregon water for Google’s data centers, more concern over secrecy.” The Oregonian, 6 Apr. 2026, www.oregonlive.com/silicon-forest/2026/04/more-oregon-water-for-googles-data-centers-more-concern-over-secrecy.html. </li>
+              <li>Tonkin, Boyd. “Tubes: Behind the Scenes at the Internet, by Andrew Blum.” The Independent, 21 June 2012, www.the-independent.com/arts-entertainment/books/reviews/tubes-behind-the-scenes-at-the-internet-by-andrew-blum-7873068.html. </li>
+              <li>USGS. “USGS National Hydrography Dataset.” Science Base, 20 Dec. 2023, www.sciencebase.gov/catalog/item/5a58a72ae4b00b291cd6a040. </li>
+              <li>Wasco County. Digital Research Room. public.co.wasco.or.us/DigitalResearchRoomPublic. </li>
+              <li>Wasco County Assessment and Taxation Office. www.wascocountyor.gov/departments/assessment_and_taxation/index.php.</li>
+          </ol>
+          
+        </section>
+      </article>
+
+      
+    </div>
+
+    <footer>
+      <span>EARTH SCIENCES PROJECTS / VEGETATION POST</span>
+      <span>by asa-pao</span>
+    </footer>
+  </div>
+</body>
+</html>
