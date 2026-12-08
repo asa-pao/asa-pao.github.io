@@ -11,7 +11,7 @@
     :root {
       --bg: #fff;
       --special: #ffffff;
-      --divider-color: #4e79a7; /*Main color for graphing!!*/
+      --divider-color: #000000; /*Main color for graphing!!*/
       --ink: #111;
       --muted: #5a5a5a;
       --line: #d8d8d8;
@@ -84,6 +84,27 @@
     .reference li { padding-left: 4px; margin-bottom: 12px; overflow-wrap: anywhere; }
     footer { border-top: 1px solid var(--ink); padding: 18px 0 30px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; }
     .status { display: inline-block; border: 1px solid var(--ink); padding: 3px 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+    table {
+      border-collapse: collapse; /* clean lines */
+      width: 100%;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd; /* horizontal divider */
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    pre {
+      background-color: #e8e8e8;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px; line-height: 1.15; font-weight: 400;
+    }
     @media (max-width: 800px) {
       .page { padding: 0 20px; }
       .hero { padding: 54px 0 34px; }
@@ -114,21 +135,21 @@
 <body>
   <div class="page">
     <div class="masthead">
-      <div>PROJECTS / Pollution from War</div>
+      <div><a href="https://asa-pao.github.io/#projects">PROJECTS / Pollution from War</a></div>
       <div class="right">Donetsk, Ukraine</div>
     </div>
 
     <!-- no class assigned, might change later? was using hero, but spacing and bottom line ended up being more visually challenging than helpful -->
     <header class="">
-      <img src="https://asa-pao.github.io/assets/imgs/peak.webp" style="width:100%">
+      <img src="https://asa-pao.github.io/assets/imgs/donetsk_SARw.webp" style="width:100%">
       <div style="height: 25px;"></div>
       <h1>Analyzing Sentinel-5P pollutants from conflict in Donetsk, Ukraine</h1>
       <p class="dek">
-        A simple regression of NO2, SO2, CO, and PM2.5 in Donetsk, UKR with ACLED
+        Mapping NO2, SO2, CO, and PM2.5 in Donetsk, UKR against ACLED, and an exploratory regression...
       </p>
       <div class="hero-meta">
         <span>Donetsk (UKR)</span>
-        <span>48.05, 37.67</span>
+        <span>48.02300, 37.80224</span>
         
       </div>
     </header>
@@ -137,142 +158,694 @@
       <article>
         <section class="section" id="question">
           <span class="section-label">Research question</span>
-          <h2>What do the observations illustrate over time?</h2>
+          <h2>Is there a relationship between conflict and pollution, and how does or does not large-scale, high intensity conflict affect pollution indicators?</h2>
           <p class="lead">
-            This project begins with the question: how have recorded
-            temperatures (TOBS or Temperature at the Time of Observation) at the Paradise weather station varied over its available observations? Does it suggest a warming trend?
+            This project begins with the question: how does conflict impact pollution levels in Donetsk, Ukraine? Specifically, we examine the relationship between recorded conflict events and changes in NO2, SO2, CO, and PM2.5 concentrations.
           </p>
-          <p>The paradise sits on Mount Rainier’s southern slopes, just below the summit at 1650 meters and within a steep, mountanous environment. See map below for spatial context. I hypothesize that due to global increasing temperatures, data will show a slight increase in temperature.</p>
+          <p>Donetsk is a city in eastern Ukraine that has been heavily affected by conflict since 2014. The city's industrial nature and ongoing military activities make it a significant site for studying the environmental impact of war. The hope is that analysis of large-scale, high-intensity conflict will result with observable and measurable changes in pollution indicators.</p>
           
         </section>
 
         <section class="section" id="map">
           
           
-          <p>However, one must note the difference in elevation between the summit of Mt. Rainier and the paradise station (Mt. Rainier Summit: 4,392m, Paradise Station: 1650m). The difference matters because within 2742 meters, local conditions can drastically change. In other words, temperatures in this study reflect solely Paradise Station, not temperatures across the whole mountain. As such, no inference can be made on how the mountain as a whole is experiencing a changing climate, although recent LiDAR suggests a change (Greenberg, 2021). &lt;br&gt; It cannot by itself describe the full
-            elevation gradient, the differences between slopes, or conditions
-            at the summit. Those questions would require additional stations,
-            gridded climate products, or a separate elevation-based analysis.</p>
+          <p>
+            <em>“War is the realm of uncertainty; three quarters of the factors on which action in war is based are wrapped in a fog of greater or lesser uncertainty”</em><br>
+            <span style="display: inline-block; width: 2em;"></span>-Carl von Clausewitz <br><br>
+            As Clausewitz states, war is rooted in chaos, and as such, causes much difficulty in understanding, analyzing, and tracking. Whether approaching conflict in the onset or peacemaking stages, as a military or humanitarian analyst, or in the global north or south, conflict is increasingly difficult to track and understand (Sweet, 2025). Further, states and international actors of power often monopolize, defend, and in some cases, manipulate information on conflict. For example, both Russia and Ukraine have been consistently proven to either lie or hide their casualties (Landay, 2023; Porter et al., 2024). These challenges present difficult barriers for researchers and humanitarian organizations to understand the risks posed to civilian populations and how to best respond. In recent years, satellite data, specifically imagery, has proven to be one of the most reliable and safe ways to examine conflicts. However, satellite imagery and their systems have several drawbacks, ranging from passover time, cost, and accuracy (Lappe et al., 2025). This paper aims to explore an alternative approach to analyzing conflict, or more specifically, its intensity. Using Sentinel-5 (a satellite) and its tropospheric data on NO2, CO, SO2, and PM2.5 from CAMS atmospheric composition model (ECMWF), this paper will map concentrations of these pollutants in comparison to conflict intensity maps derived from the Armed Conflict Location & Event Data (ACLED) dataset. While many conflicts exist around the world, this study will focus on the Donetsk Oblast in Ukraine (see map below).
+          </p>
           <figure class="figure">
-            <iframe src="https://asa-pao.github.io/assets/maps/rain_para_sm_map.html" title="Topographic map of Mt. Rainier and the NOAA Paradise station" loading="lazy"></iframe>
+            <iframe src="https://asa-pao.github.io/assets/maps/ukr_map.html" title="Topographic Map of Ukraine, highlighting Donetsk" loading="lazy"></iframe>
             <figcaption>
-              Figure 1. Topographic Map of the NOAA Paradise Station in regards to the surrounding terrain and Mt. Rainier Summit.
+              Map 1. Topographic Map of Ukraine, highlighting Donetsk and study region.
             </figcaption>
           </figure>
-          <p></p>
+          <p>Donetsk was selected due to its long standing history (since onset) of high intensity. However, prior to the invasion and, in this study, onset, the oblast was highly affected by separatist control and was heavily industrial. These characteristics suggest that the region could result with mixed results regarding pollution’s relationship to conflict. Other oblasts had a similar background, but lacked the same level of conflict intensity. As such, Donetsk was selected from the others. 
+            <br><br>
+            As one might assume, war burns things. Artillery, propellant, (high) explosives, diesel engine emissions, burning fuel depots, collapsing buildings, etc. all release gases and particles, but not in the same way, and not in a way any one single satellite product can capture. Rather than depending entirely on one pollutant, I chose four that (from my limited expertise in chemistry) each respond to a different aspect of what conflict does to the air. Each product has its own advantages, and as always, limitations...
+          </p>
+          <ul class="product-list">
+              <li><strong>Nitrogen dioxide (NO2):</strong> the heart of this project and primary focus. Why? Well, NO2 forms whenever something (typically fuel) burns hot. This could be engines, generators, explosions, fires, etc.. The challenge is that its lifetime in the lower atmosphere is only about 2 to 8 hours (Lange et al., 2022). While such a short window, it is useful because the NO2 doesn’t move much and a TROPOMI pixel (~3.5 × 5.5 km) can roughly represent it with accuracy to its source. The catch is that Donetsk's plants, power, and cities have produced NO2 every day for decades and decades, so any potential conflict-related signal that is compared to the baseline, is being compared to industrial activity. </li>
+              <li><strong>Carbon monoxide (CO):</strong> is more rare, sourcing from incomplete combustion like fires, burning vehicles/buildings, and poor or old engines. CO’s lifetime is roughly two months (Martínez-Alonso et al., 2020), which is long enough to travel across continents. While great for tracking larger fires, it blurs any local signal. Further, the Sentinel- 5P (TROPOMI) footprint for CO is much larger (~7 × 5.5 km).</li>
+              <li><strong>Sulfur dioxide (SO2):</strong> is released by sulfur bearing coal and oil that is burned, as well as by metal smelting (Fioletov et al., 2020). In Donetsk, this is mainly just an industrial marker. I included it as a potential baseline to compare and understand how my results might be affected by industrial activity. Interestingly, this means that strikes on fuel and ammunition depots could add short SO2 spikes, but the weakness is that TROPOMI's SO2 is noisy and sparse for small, non-volcanic sources (Theys et al., 2021), especially in winter (as reflected in the later graphs).</li>
+              <li><strong>Particulate matter (PM2.5):</strong> is the most important pollutant in this project, as it heavily affects health. It primarily comes from dust, smoke and debris when buildings are destroyed or damaged. I used the modelled surface PM2.5 from the Copernicus Atmosphere Monitoring Service (CAMS), which blends satellite and ground data into a forecast at about ~44 km resolution (very large). Just one CAMS cell covers a large share, usually a hromada or more, so it’s way less precise (in resolution) than the others.</li>
+            </ul>
+
+          <p>
+            Combined, the four products provide a combustion indicator (NO2), a fire and smoke indicator (CO, PM2.5), and an industrial-related indicator (SO2). In this way, the study is less of a test if conflict adds pollution and more if conflict changes said pollution. Regarding the choice of NO2 as the primary study, Mao et al. (2025) estimated that NOx emissions in eastern Ukraine fell by about 29% in 2022, with conflict-related emissions offsetting just a small part of the drop in industrial activity. From a more data-centered perspective, NO2 was regressed (instead of the others) because it has the shortest lifetime, is the primary indicator of combustion/conflict, and the finest resolution, and as such, if NO2 could not reveal any patterns at the hromada level, the coarser products were likely even worse off.
+            <br><br>In summary, this project asks: is there a relationship between conflict and pollution, and how does/might large-scale, high intensity conflict affect pollution indicators? I hypothesize that first, conflict and pollution will exhibit similar spatial patterns, whether temporally or spatially lagged. I further hypothesize (and believe more) that due to the low resolution size of Sentinel-5P data and even lower resolution of the CAMS data, that this approach at its current state, cannot be used to provide any insights into conflict intensity, and only that conflict might cause visible changes in pollution.
+          </p>
         </section>
 
         <section class="section" id="data">
           <span class="section-label">About the Data</span>
-          <h2>Preparing: NOAA + Daily Temperature Records</h2>
-          <p>This study pulls daily observations for station <code>USC00456898</code> from NOAA’s National Centers for Environmental Information (NCEI), using the Daily Summaries service (API). This project speifically looks at all data from January 1, 1917 through January 1, 2026. It should be noted that this is simply the request window, not the extent of all data (not all days contain observations).</p>
-          <p>The data was then filtered to the field <code>TOBS</code> and converted to Celsius (<code>tempC</code>). Before graphing, the series was resampled into annual means (this helps with the inconsistencies within the TOBS sampling). Observe the brief overview of the data used below:</p>
-          <dl class="metadata">
-            <div><dt>Dataset/Source</dt><dd>NOAA / NCEI Global Historical Climatology Network: Daily (GHCN)</dd></div>
-            <div><dt>Station ID</dt><dd>USC00456898</dd></div>
-            <div><dt>Field Explored</dt><dd>Temperature at the Time of Observation (TOBS)</dd></div>
-            <div><dt>Temporal Range</dt><dd>01/01/1917 - 01/01/2026</dd></div>
-            
-          </dl>
+          <h2>Where the Data Comes From</h2>
+                  
+        <!-- TABLE START: Data Sources -->
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Source</th>
+              <th>Field(s) explored</th>
+              <th>Resolution</th>
+              <th>Temporal range</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ACLED Ukraine</td>
+              <td>acleddata.com</td>
+              <td>Event date, sub-event type, location, fatalities</td>
+              <td>Point (geocoded event)</td>
+              <td>01/2022 to 12/2023</td>
+            </tr>
+            <tr>
+              <td>VIINA</td>
+              <td>Zhukov, GitHub</td>
+              <td>Geocoded violent events</td>
+              <td>Point + Polygon (frontline approx.)</td>
+              <td>01/2022 to 12/2023</td>
+            </tr>
+            <tr>
+              <td>TROPOMI NO2 (L3, offline)</td>
+              <td>Copernicus via GEE (COPERNICUS/S5P/OFFL/L3_NO2)</td>
+              <td>Tropospheric NO2 column (µmol/m²)</td>
+              <td>~3.5 × 5.5 km grid</td>
+              <td>01/2019 to 12/2023</td>
+            </tr>
+            <tr>
+              <td>TROPOMI CO, SO2 (L3, offline)</td>
+              <td>Copernicus via GEE</td>
+              <td>CO column (mmol/m²), SO2 column (µmol/m²)</td>
+              <td>~7 × 5.5 km (CO),<br> ~3.5 × 5.5 km (SO2)</td>
+              <td>01/2021 to 12/2023</td>
+            </tr>
+            <tr>
+              <td>CAMS global NRT</td>
+              <td>ECMWF via GEE (ECMWF/CAMS/NRT)</td>
+              <td>Surface PM2.5 (µg/m³)</td>
+              <td>~44 km (0.4°)</td>
+              <td>01/2021 to 12/2023</td>
+            </tr>
+            <tr>
+              <td>Admin boundaries</td>
+              <td>OCHA COD-AB (or HDX), geoBoundaries</td>
+              <td>Oblast (ADM1), <br>hromada (ADM3)</td>
+              <td>Polygon</td>
+              <td>Current</td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- TABLE END: Data Sources --> <br>
+        <p><em>Interested in the data? You can find some of the data I used here: <a href="https://github.com/asa-pao/projpolluflict" target="_blank" rel="noopener noreferrer">https://github.com/asa-pao/projpolluflict</a></em></p>
         </section>
 
         <section class="section" id="method">
           <span class="section-label">Methods</span>
-          <h2>The Approach: How to get there</h2>
-          <ol>
-            <li>Retrieve Daily Observations from NOAA/NCEI</li>
-            <li>Load data into Pandas (py) DataFrame</li>
-            <li>Parse dates, converting date field to datetime format and set it as the index</li>
-            <li>Select TOBS (Temperature at the Time of Observation)</li>
-            <li>Convert TOBS to Celsius following the encoding/format used in GHCN daily</li>
-            <li>Aggregate the data by year (average)</li>
-            <li>Plot results</li>
-          </ol> 
+          <h2>What I Did to the Data...</h2>
+          <h4><strong>Part 1:</strong> The Space-Time Cluster Window Approach (ArcGIS Pro + Py)</h4>
+          <p>This first part was completed primarily in ArcGIS Pro and later in Python 3.12, refer to Model 1 and the <a href="https://github.com/asa-pao/projpolluflict" target="_blank" rel="noopener noreferrer">data repo</a> for exact parameters.</p>
+          <p>
+            <ul>
+              <li>ACLED table to points, keeping events from 1 January 2021 on (one pre-invasion year as a baseline), dropping the eight non-kinetic sub-event types (see below), and clipping to the oblast + 5 km buffer shapefile<br><code>year &lt;= 2022 And sub_event_type &lt;&gt; 'Peaceful protest' And sub_event_type &lt;&gt; 'Non-violent transfer of territory' And sub_event_type &lt;&gt; 'Sexual violence' And sub_event_type &lt;&gt; 'Headquarters or base established' And sub_event_type &lt;&gt; 'Abduction/forced disappearance' And sub_event_type &lt;&gt; 'Agreement' And sub_event_type &lt;&gt; 'Arrests' And sub_event_type &lt;&gt; 'Protest with intervention'</code></li>
+              <br>
+              <li>Aggregated events into two space-time cubes (2 week and one month bins, starting the 1st of January 2021) and ran Emerging Hot Spot Analysis on event counts and on fatalities. Each cell got a Getis-Ord Gi* score per temporal step (15 km neighborhood, in a 9 cell pattern) as well as a Mann-Kendall trend test</li>
+              <br>
+              <li>Ran a density-based clustering for space and time, requiring at least 150 events within 10 km and one week. Compared DBSCAN with OPTICS at sensitivities of 30 and 70, before eventually keeping OPTICS 30</li>
+              <br>
+              <li>Mapped clusters with convex hull and measured duration (in days), area (in km²) and intensity (in events per day). Keep clusters lasting ≤ 45 days with > 11 events per day, resulting with six clusters (see clusters folder in data repo)</li>
+              <br>
+              <li>Selected the 9th cluster due to its high intensity for a feasibility analysis. Clusters selected the neighboring hromadas, and were buffered 5 km. Next, daily TROPOMI NO2 for days before, during and after the window were pulled via Copernicus api. The first case required almost 2tb data.</li>
+              <br>
+            </ul>
+            At this point, and with consultation and consolation, the analysis moved away from the windowed approach. As the part 1 results will show, this approach simply could not work with the data available, necessitating a shift to broader methods and analyzing the spatiotemporal dynamics of the events at a larger scale (both spatially and temporally).
+          </p>
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/Model.svg" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/Model.svg" style="width:100%">
+            </a>
+            <figcaption>
+              Model 1. ArcGIS Pro Model of Preliminary Analysis with ACLED. Click image for a larger view.
+            </figcaption>
+          </figure>
+          <br>
+          <h4><strong>Part 2:</strong> The broader spatiotemporal analysis with monthly-time series and regression (GEE + Py)</h4>
+          <p>
+            <ul>  
+              <li>To avoid overusing data limits, the first GEE script exported a 36-band monthly-mean stack (Jan 2021 to Dec 2023) for each of NO2, CO, SO2 and PM2.5 over the buffered oblast, one band per month (see first GEE script below and on data repo)</li>
+              <br>
+              <li>The trick next was decoding the stacks in python into monthly maps (see Figures 2-5) and a table of the monthly means, 25/75th percentiles, and the number of valid cells per month per product. The series was plotted and overlayed with monthly ACLED event counts (see Figures 6 and 7)</li>
+              <br>
+              <li>NO2 was then re-exported as hromada monthly means for January 2019 to December 2023 (see second GEE script). Within, each hromada's monthly mean was calculated for the pre-conflict baseline (2019-2021) and the conflict period (2022-2023) for comparison</li>
+              <br>
+              <li>Accounting for new methods swapping datasets, the code next counts ACLED and VIINA events per hromada-month and creates 4 predictor variables for the regression analysis (log(1+events) this month, last month's value (lagged), the mean across neighboring hromadas, and the baseline pre-conflict NO2 levels)</li>
+              <br>
+              <li>Four regressions were fit with the NO2 anaomaly (change from baseline) as the outcome (m1 pooled, m2 wiht hromada and month fixed effects (per current research trends), m3 with lag and neighbor effects, and m4 with interaction between conflict and pre-conflict NO2 levels)</li>
+              <br>
+              <li>Finally, a Spearman rank correlation, Global Moran's I. Continue</li>  
+            </ul>
+          </p>
+          <br>
+
+          <p>To accelerate the analysis, this project switched to Google Earth Engine to handle the pulling and processing of large Sentinel-5P rasters. To export monthly raster averages, the following GEE script was used:</p>
+
+
+          <!--      FIRST CODE CHUNK FOR GEE      -->
+          <pre><code>// ---- settings ---------------------------------------------------
+var start   = ee.Date('2021-01-01');
+var nMonths = 36;                 // Jan 2021 – Dec 2023
+var region  = table.geometry();
+
+var products = {
+  NO2:  {id: 'COPERNICUS/S5P/OFFL/L3_NO2', // offline is faster somehow
+         band: 'tropospheric_NO2_column_number_density', // or 'NO2_column_number_density' (total column)
+         scale: 1113.2},
+  CO:   {id: 'COPERNICUS/S5P/OFFL/L3_CO',
+         band: 'CO_column_number_density',
+         scale: 1113.2},
+  SO2:  {id: 'COPERNICUS/S5P/OFFL/L3_SO2',
+         band: 'SO2_column_number_density',
+         scale: 1113.2},
+  PM25: {id: 'ECMWF/CAMS/NRT',
+         band: 'particulate_matter_d_less_than_25_um_surface', // kg/m^3
+         scale: 44528}  // ~0.4 deg native grid
+};
+
+// 36-band monthly-mean image for one pollutant
+function monthlyStack(name, p) {
+  var col = ee.ImageCollection(p.id)
+    .select(p.band)
+    .filterBounds(region);
+
+  var idx = ee.List.sequence(0, nMonths - 1);
+
+  var monthly = idx.map(function (i) {
+    var s = start.advance(i, 'month');
+    var e = s.advance(1, 'month');
+    var filtered = col.filterDate(s, e);
+    // guard against an empty month
+    var img = ee.Image(ee.Algorithms.If(
+      filtered.size().gt(0),
+      filtered.mean(),
+      ee.Image.constant(0).updateMask(0)
+    ));
+    return img.toFloat();
+  });
+
+  var names = idx.map(function (i) {
+    return ee.String(name + '_').cat(start.advance(i, 'month').format('YYYY_MM'));
+  });
+
+  return ee.ImageCollection.fromImages(monthly)
+    .toBands()
+    .rename(names)
+    .clip(region);
+}
+
+//single multi-band export per pollutant
+Object.keys(products).forEach(function (name) {
+  var p = products[name];
+  Export.image.toDrive({
+    image: monthlyStack(name, p),
+    description: name + '_monthly_2021_2023',
+    folder: 'donetsk_airquality',
+    region: region,
+    scale: p.scale,
+    crs: 'EPSG:4326',
+    maxPixels: 1e13
+  });
+});
+
+// viz check
+var no2 = monthlyStack('NO2', products.NO2);
+Map.addLayer(no2.select('NO2_2023_06'),
+  {min: 0, max: 0.0002, palette: ['black','blue','purple','cyan','green','yellow','red']},
+  'NO2 June 2023');
+Map.addLayer(table, {color: 'red', fillColor: '00000000'}, 'donetsk_buff');
+Map.setCenter(37.7, 48, 7);</code></pre>
+<!--      END FIRST CODE CHUNK FOR GEE      -->
+
+<p>Instead of exporting 36 rasters for each pollutant (12 months * 3 years), I followed clever advice provided by Google Earth Engine users on the internet (reddit) and added each monthly average as a band. This simplified the export to just one multiraster export per pollutant, and wasn't super tricky to decode in python. However, these monthly rasters were not refined to the Hromadas (3rd level administrative regions), and as such, they had to be re-exported to identify possible correlation between conflict intensity and pollutant levels. Before running through other potential pollutants, I began with NO2 and stayed with NO2 (results will explain this later!):</p>
+
+
+<!--      SECOND CODE CHUNK FOR GEE      -->
+          <pre><code>// =============================== SETTINGS ===================================
+
+var HROMADAS_ASSET = 'projects/ukr-tropomi-516417/assets/hromada';  // <-- change
+
+var OBLAST_FIELD = 'adm1_name';     //field holding the oblast name
+var OBLAST_NAME  = 'Donetska';    //value for Donetsk (someimtes is written differently)
+var ID_FIELD     = 'adm3_pcode';  //hromada id
+var NAME_FIELD   = 'adm3_name';     //hromada name
+
+// decided to move to a 2019-2021 pre-war baseline, while 2022-2023 are the study years.
+var START_DATE = '2019-01-01';
+var N_MONTHS   = 60;              // (Jan 2019 to Dec 2023)
+
+// one shot code bc looping is rough, starting with NO2 to see if its even worth it?
+var POLLUTANT = 'NO2';            // 'NO2', 'CO', etc.
+
+var PRODUCTS = {
+  NO2:    {collection: 'COPERNICUS/S5P/OFFL/L3_NO2',
+           band: 'tropospheric_NO2_column_number_density'},
+  CO:     {collection: 'COPERNICUS/S5P/OFFL/L3_CO',
+           band: 'CO_column_number_density'} // add more eventually
+};
+
+var SCALE = 1113.2;  // metres or meters? but meters
+
+// ============================ HROMADAS ===================================
+
+var hromadas = ee.FeatureCollection(HROMADAS_ASSET)
+  .filter(ee.Filter.eq(OBLAST_FIELD, OBLAST_NAME))
+  .select([ID_FIELD, NAME_FIELD]);
+
+print(hromadas.size());
+print(hromadas.first());
+
+Map.centerObject(hromadas, 8);
+
+// ========================== MONTHLY MEAN PER HROMADA =====================
+
+var product    = PRODUCTS[POLLUTANT];
+var collection = ee.ImageCollection(product.collection).select(product.band);
+var start      = ee.Date(START_DATE);
+
+// 2 nums per hromada, mean/valid pixels
+var reducer = ee.Reducer.mean().combine({
+  reducer2: ee.Reducer.count(),
+  sharedInputs: true
+});
+
+var monthlyTables = ee.List.sequence(0, N_MONTHS - 1).map(function (i) {
+  var monthStart = start.advance(ee.Number(i), 'month');
+  var monthEnd   = monthStart.advance(1, 'month');
+
+  // mean satellite pass in this month into one image.
+  var monthImage = collection.filterDate(monthStart, monthEnd).mean();
+
+  // mean that image inside each hromada
+  var stats = monthImage.reduceRegions({
+    collection: hromadas,
+    reducer: reducer,
+    scale: SCALE,
+    tileScale: 4          // i dont wanna run out of mem
+  });
+
+  // row tagging with year-month
+  return stats.map(function (f) {
+    return f.set('month', monthStart.format('YYYY-MM'));
+  });
+});
+
+var table = ee.FeatureCollection(monthlyTables).flatten();
+
+// ================================ MAAAP ====================================
+var vis = {
+  NO2:    {min: 0, max: 0.0001, palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red']},
+  CO:     {min: 0, max: 0.05,   palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red']},
+  AER_AI: {min: -1, max: 2.0,   palette: ['black', 'blue', 'purple', 'cyan', 'green', 'yellow', 'red']}
+};
+
+var checkImage = collection.filterDate('2022-03-01', '2022-04-01').mean()
+  .clip(hromadas.geometry());
+Map.addLayer(checkImage, vis[POLLUTANT], POLLUTANT + ' mean, March 2022');
+Map.addLayer(ee.Image().paint(hromadas, 0, 1), {palette: 'white'}, 'Hromada outlines');
+
+// =============================== EXPORT =====================================
+
+Export.table.toDrive({
+  collection: table,
+  description: 'donetsk_hromada_' + POLLUTANT + '_monthly',
+  folder: 'GEE_exports',
+  fileFormat: 'CSV',
+  selectors: [ID_FIELD, NAME_FIELD, 'month', 'mean', 'count']   // no geometry column
+});</code></pre>
+<!--      END SECOND CODE CHUNK FOR GEE      -->
+          <br>
         </section>
 
 
         <!-- figure 2-->
         <section class="section" id="limits">
           <span class="section-label">Results</span>
-          <h2>The Summit: Findings + Discussion</h2>
+          <h2>Findings + Discussion</h2>
+          <h3>PART I</h3>
+          <p>
+            Part I initially attempted to use conflict data to identify where and when (spatiotemporally) the satellite should look. However, processing every taily TROPOMI scene for the oblast proved to be incredibly computationally intensive and required terrabytes of storage. As a result, an alternative was taken. This entailed identifying short bursts of high conflict intensity before pulling NO2 data around the window of fighting. This approach worked beautifully with ACLED and the conflict side of this project... pollution did not like this, and the results of this shaped and directed the approach in Part II.
+            <br>Emerging Hot Spot Analysis on ACLED event counts essentially drew the frontline from event data alone. A near-continuous SW to NE band of consecutive high-intensity conflict events emerged across the oblast, with the occasional sporadic cluster on its edges, and a single new hot spot in the north that only turned hot near the end of the reporting period (Figure 1a).
+          </p>
+
           <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_graph.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_graph.svg" style="width:100%">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/emerginghotspot.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/emerginghotspot.webp" style="width:100%">
             </a>
             <figcaption>
-              Figure 2. A graph of annual temperature averages (c) over time, 1917-2025.
+              Figure 1. Emerging hot spots of ACLED event counts, 10 km cells, Donetsk oblast. ACLED events left, fatality-weighted right. Click image for a larger view.
             </figcaption>
           </figure>
 
-          <!--text sub figure 2-->
-          <p>Figure 2 (above) shows the changes in average TOBS (C) over time. Note that no positive trend results from this data, and in fact, when a trend line is computed, we get a negative slope: 
-            $$-5.56576e^{-0.6}x +3.64205$$</p>
-          <i>P-value of 0.742006 (not statistically significant).</i>
-          <br><br>
-          <p>While contradictory to our understanding of climate change (warming of the globe), we must consider the factors influencing this calculation. As figure 2 illustrates, there are large extremes throughout that may be influencing this result, especially if weight the graph by the x value (time). From 1916 to 1970, we can observe a large rounded increase in average annual temperatures. This is likely due to the large increases in aerosol from WWII as well as natural cycles. <a href="https://wa.water.usgs.gov/pubs/fs/fs_rainier.html" target="_blank" rel="noopener">An article</a> by C.L. Driedger and the USGS notes that glacial melt was slow until 1920, rapidly melting through 1950 as a result of the Little Ice Age. From 1960-1980, Driedger notes that glaciers on Mt. Rainier actually advanced as a result of high snowfall. These factors heavily impact our annual temperature averages and are likely the culprits behind the misleading negative slope of our trend line. Figure 3 is used to highlight the extremes: 1916 with the lowest TOBS average (possibly a miscalculation due to limited records), and 1949 with the highest annual TOBS average. The right two columns are used to show the change between the most reliable and earliest annual TOBS average and the most recent and reliable annual TOBS average:</p>
-          <!-- figure 3-->
+          <p>
+            Space-time clustering then allowed the identification of dated windows of high conflict intensity, which could then be used to isolate the corresponding periods in the satellite data for further analysis. After filtering to clusters lasting less than 45 days and with more than an average of 11 events a day, only 6 clusters remained. This was driven by the DBSCAN with a sensitivity of 30. Each cluster is about 300-450 km² in size, and averages 12 to 14 events a day:
+          </p>
+
+          <!-- TABLE START: Cluster Summary -->
+          <table>
+            <thead>
+              <tr>
+                <th>Cluster</th>
+                <th>Start</th>
+                <th>End</th>
+                <th>Days</th>
+                <th>Events</th>
+                <th>Area (km²)</th>
+                <th>Events/day</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>8 Mar 2023</td>
+                <td>12 Apr 2023</td>
+                <td>36</td>
+                <td>490</td>
+                <td>452</td>
+                <td>13.6</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>25 Oct 2023</td>
+                <td>24 Nov 2023</td>
+                <td>31</td>
+                <td>382</td>
+                <td>371</td>
+                <td>12.3</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>16 Feb 2024</td>
+                <td>10 Mar 2024</td>
+                <td>24</td>
+                <td>283</td>
+                <td>303</td>
+                <td>11.8</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>7 Apr 2024</td>
+                <td>21 May 2024</td>
+                <td>45</td>
+                <td>605</td>
+                <td>423</td>
+                <td>13.4</td>
+              </tr>
+              <tr>
+                <td><strong>9</strong></td>
+                <td><strong>28 Oct 2024</strong></td>
+                <td><strong>18 Nov 2024</strong></td>
+                <td><strong>22</strong></td>
+                <td><strong>307</strong></td>
+                <td><strong>380</strong></td>
+                <td><strong>14.0</strong></td>
+              </tr>
+              <tr>
+                <td>11</td>
+                <td>18 Dec 2024</td>
+                <td>15 Jan 2025</td>
+                <td>29</td>
+                <td>363</td>
+                <td>384</td>
+                <td>12.5</td>
+              </tr>
+            </tbody>
+          </table>
+          <!-- TABLE END: Cluster Summary -->
+
+          <br>
+          <p>
+            The clusters wrap around the same towns that are known due to high intensity conflict, such as Bakhmut and Toretsk. The hulls also straddle the OSINT frontline. As such, our ACLED data appears to be consistent with known conflict patterns.
+          </p>
           <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_chart.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_chart.svg" style="width:70%">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/hulls.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/hulls.webp" style="width:46.817%">
+            </a>
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/front_hulls.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/front_hulls.webp" style="width:40%">
             </a>
             <figcaption>
-              Figure 3. A bar chart highlighting key annual temperature averages (c): 1916, 1917, 1949, 2025.
+              Figure 2. Map of the hulls (left) and a comparison of the selected high intensity cluster with the frontline for the window (right). Click image for a larger view.
             </figcaption>
           </figure>
-          
-          <!-- more text????? -->
-          <p>While the results are mathematically inconclusive, the difference between 1917 and 2025 suggest that a warming climate is plausible. In an attempt to re-analyze this, another figure was made limiting data: </p>
-          
-          <!-- figure 4-->
+          <br>
+          <p>
+            Cluster 9 (28 October to 18 November 2024) was the most intense window, at almost 14 events a day. As such, if any result were to indicate anything about the impact of conflict on pollution, this cluster would be the most likely to show it. I first pulled daily TROPOMI NO2 for the hromadas that touched it, starting ten days early to build a baseline. Subtle forecasting: the first baseline day, October 18th, returned an entirely empty grid of cells (0% usable data), as the percentage of cloud cover failed my quality check and returned a blank grid. ON days with data (October 24th, 99% coverage of study hromadas or October 30th, 95% coverage), the brightest NO2 (highest concentration) wasn't even in the cluster. The NO2 seemed to sit right over the urban-industrial area, east of the fighting, while the cluster held values consistent with background cells. On October 26th, a long SW to NE streak of NO2 crossed the map, but without wind data or high-accuracy event data, it was difficult to attribute this to any specific source. A potential explanation is that the NO2 streak came from urban and industrial emissions and simply carried downwind, rather than a conflict-driven pattern.
+          </p>
+          <!--no2_frame_01_20241018.webp-->
           <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_graph_sm.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_graph_sm.svg" style="width:100%">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_01_20241018.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_01_20241018.webp" style="width:30%">
+            </a>
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_07_20241024.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_07_20241024.webp" style="width:30%">
+            </a>
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_09_20241026.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/no2_frame_09_20241026.webp" style="width:30%">
             </a>
             <figcaption>
-              Figure 4. A graph of annual temperature averages (c) over time with a trend line shown, 1970-2025.
+              Figure 3. NO2 (micromoles per square meter) over a cluster window for the Donetsk study region, derived from Sentinel-5P. Click image for a larger view.
             </figcaption>
           </figure>
-          <p>Now, our trend line calculations result with a positive slope:</p>
-          $$0.00017646x-3.4644$$
-          <i>P-value of <0.0001 (statistically significant) and R-Squared of 0.522855.</i>
-          <br><br>
-          <p>With the anomaly removed, we can observe global warming post-Little Ice Age and post-WWII with a rate of 0.00017646 C per year.</p>
-        </section>
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/no2_animation.gif" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/no2_animation.gif" style="width:45%">
+            </a>
+            <a href="https://asa-pao.github.io/assets/imgs/no2_animation2.gif" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/no2_animation2.gif" style="width:45%">
+            </a>
+            <figcaption>
+              Figure 4. Time-series map of NO2 (micromoles per square meter) over a cluster window for the Donetsk study region, derived from Sentinel-5P. Click image for a larger view.
+            </figcaption>
+          </figure>
+          <p>
+            Part I of the analysis wasn't necessarily a complete flop, but it did not provide conclusive evidence of a change in NO2 levels following the February 2022 invasion of Ukraine. It failed likely due to reasons relating to time and space, but did confirm that our conflict data was visually consistent with headlines. The (usual) suspects that are likely responsible:
+              <ul>
+                <li>Temporal Resolution: TROPOMI appears to pass over the study area once a day in the early afternoon. NO2's lifetime is only a few hours so a shelling at night or even the morning could be gone by the time the satellite passes over. Further, clouds delete whole days if the raster does not meet my quality check (cluster 9 is also during one of the cloudiest seasons)</li>
+                <li>Spatial resolution: One singular TROPOMI pixel covers almost 19 km², which may not capture the finite variations in NO2 levels. Further, a singular firefight or shelling likely cannot alter a single pixel's NO2 measurement the way a factory or other industrial facility could.</li>
+                <li>Cost of acquiring and processing high-resolution satellite data in this manner. Perhaps a simple excuse for not pursuing this further, but the data was incredibly resource-intensive, requiring about 1TB of storage simply to process this first cluster.</li>
+              </ul>
+            So while Part I did not yield conclusive results, it provided some key insights into the limitations and challenges of using Sentinel-5P data for any small disaggregated conflict analysis. Primarily that while event data can tell when and where to look, the satellite may not have the vision required to detect short-lived or fine pollution variation, especially when single days are used.
+          </p>
+          <h3>PART II</h3>
+          <p>
+            Part II aims to solve the struggles of Part I by aggregating big time, moving to monthly means at level of the entire oblast. Part II produced assets for each product: CO, NO2, PM2.5, and SO2. The first was a time-series image of the study area. The second was a csv file containing the monthly mean, 25th percentile, 75th percentile, and number of valid cells. The final output was a simple plot of these changes over time. What the results seem to illustrate is seasonality rather than conflict-related changes in pollution. February 2022, barely noticeable in the data, does not show a significant spike. Observe the map of CO (carbon monoxide) over time for the Donetsk region:
+          </p>
+          
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/CO_maps.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/CO_maps.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 5. Time-series maps of monthly CO (millimoles per square meter) over time for the Donetsk study region, derived from Sentinel-5P. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/NO2_maps.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/NO2_maps.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 6. Time-series maps of monthly NO2 (micromoles per square meter) over time for the Donetsk study region, derived from Sentinel-5P. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/PM25_maps.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/PM25_maps.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 7. Time-series maps of monthly PM2.5 (micrograms per cubic meter) over time for the Donetsk study region, derived from the CAMS atmospheric composition model (ECMWF). Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/SO2_maps.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/SO2_maps.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 8. Time-series maps of monthly SO2 (micromoles per square meter) over time for the Donetsk study region, derived from Sentinel-5P. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <p>These maps defy our first hypothesis: increased pollution during summer fighting, lower pollution during winter, and a general increase after the onset of the invasion (late February 2022). While the time-series maps are difficult to visualize, the graphs can help visualize monthly changes for the entire study area:</p>
+
+          <figure class="figure">
+           
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/CO_timeseries.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/CO_timeseries.webp" style="width:100%">
+            </a>
+            
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/NO2_timeseries.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/NO2_timeseries.webp" style="width:100%">
+            </a>
+            
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/PM25_timeseries.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/PM25_timeseries.webp" style="width:100%">
+            </a>
+            
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/SO2_timeseries.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/SO2_timeseries.webp" style="width:100%">
+            </a>
+
+            <figcaption>
+              Figure 9. Graphs of Sentinel-5P gasses and PM2.5 from CAMS (in order: CO, NO2, PM2.5, and SO2). Area shown for 25/75 percentiles, line represents mean, missing data present in SO2 for winter months. Click an image for a larger view.
+            </figcaption>
+          </figure>
+          <p>
+            Starting with NO2, one can observe that levels peak during each winter, likely due to heating and high industrial emissions. The cold, generally stable air traps the NO2 before bottoming out each summer at a low of roughly 24 µmol/m². The only clear change after the invasion is the magnitude of the winter peak, reaching 20 to 30 µmol/m² less than in previous years. This is indicative of a potential negative relationship: that the onset of conflict lowers emissions in industrial-heavy regions, matching findings by Mao et al. (2025) that found a 29% decrease in 2022.
+            <br><br>CO levels, on the other hand, do not show a clear pattern related to the invasion, suggesting that other factors may be influencing its concentration. It fell from roughly 38 mmol/m² in early 2021 to a low of about 28 mmol/m² in October 2022, before climbing back to around 35 mmol/m². The lack of significant deviation after the invasion, is likely due to CO's lifetime of about 2 months and regional and hemispheric influences rather than something within Donetsk. The August 2021 could potentially be due to the record heatwave and wildfires experienced globally that year.
+            <br><br>PM2.5 (CAMS) peaks every summer at about 11 µg/m³, likely due to increased particulate matter from crop burning, wildfires, and dust. There seems to be absolutely no change due to the February 2022 Invasion.
+            <br><br>SO2 levels are sporadic and the least helpful/trustworthy of the series. Winter months are missing, the data is incredibly spread (see percentiles in Figure 9), and the summer values consistently hit about 75 µmol/m² every year.
+          </p>
+          <br>
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/donetsk/monthlys.svg" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/donetsk/monthlys.svg" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 10. A graph comparing ACLED monthly counts to Sentinel-5P gasses and PM2.5 from CAMS. Note, due to the shared y-axis, SO2 and ACLED are represented in 100s, and units are not shared (respective micrograms, milimoles, etc.). Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <p>
+            Figure 10 nicely identifies the mismatches in shape. Do note the unit inconsistency, it's meant to reflect shape. ACLED's monthly event count sharply rises from February 2022 thorugh 2023, remaining high. Every pollutant remains unbothered, cycling with seasons. At the scale of the entire oblast, the conflict is likely not the main driver of these results. For the next analysis in Part II, an attempt is made a removing seasonal and industrail influences by disaggregating (once again) to the 3rd level administrative boundary level (hromada), and focusing entirely on NO2. NO2 was select as it is the only promising pollutant, with the finest resolution, short lifetime, and subtle illustration of a potentially negative relationship. This part uses the second GEE script extracting NO2 for each of the 66 hromadas in the study region and for every month during 2019 to 2023. Setting the hromada's 2019-2021 same-month mean provides a measure of anomaly with positive values indicating more NO2 than usual and negative less. Promising, right?
+            <br><br>
+            The results do not show anything truly conclusive. Across al the 1,575 hromada-months, 72% of the anomalies are negative, and have a mean around -5.3 µmol/m² (about -9% from baseline). Averaged across the oblast (Figure 11), the anomaly is strongly positive only in January 2022 (one month before the invasion onset with a value of +36). The largest drop occurs in December 2022, around the time of peak fighting, further supporting a potentially negative relationship. That said, clear-sky overpasses are super rare in the winter months, so the data is much more noisy.
+          </p>
+
+          <figure class="figure">
+            <a href="https://github.com/asa-pao/projpolluflict/blob/main/data/results/barsvlinesepicshowdown.png" target="_blank" rel="noopener noreferrer">
+              <img src="https://raw.githubusercontent.com/asa-pao/projpolluflict/refs/heads/main/data/results/barsvlinesepicshowdown.png" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 11. Monthly ACLED events across all hromadas (bars) vs. mean NO2 anomaly (line), 2022–2023. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <p>
+            Figure 12 reiterates the spatial patterns, highlighting areas with high and low NO2 anomalies across the hromadas:
+          </p>
+
+          <figure class="figure">
+            <a href="https://github.com/asa-pao/projpolluflict/blob/main/data/results/mean_map.png" target="_blank" rel="noopener noreferrer">
+              <img src="https://raw.githubusercontent.com/asa-pao/projpolluflict/refs/heads/main/data/results/mean_map.png" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 12. Mean log(1 + events) and mean NO2 anomaly (µmol/m²) by hromada, Mar–Dec 2022. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <p>
+            At the hromada level, the relationship becomes even weaker (Figure 13). The rank correlation is p=-0.14, and the scatter is a very wide scatter. A bivariate Local Lee's map (Figure 14) further illustrates this. Only the SW front forms a high conflict/high NO2 anomaly cluster. The central and northern clusters form high conflict/low NO2 anomaly clusters, and the occupied S/SE regions form a low conflict/high NO2 anomaly cluster. Industry likely continues running and due to occupation and the rural environment, ACLED likely underreports events, possible explaining this relationship.
+          </p>
+
+          <figure class="figure">
+            <a href="https://github.com/asa-pao/projpolluflict/blob/main/data/results/spearman_classic.png" target="_blank" rel="noopener noreferrer">
+              <img src="https://raw.githubusercontent.com/asa-pao/projpolluflict/refs/heads/main/data/results/spearman_classic.png" style="width:45%">
+            </a>
+            <a href="https://github.com/asa-pao/projpolluflict/blob/main/data/results/localee.png" target="_blank" rel="noopener noreferrer">
+              <img src="https://raw.githubusercontent.com/asa-pao/projpolluflict/refs/heads/main/data/results/localee.png" style="width:40%">
+            </a>
+            <figcaption>
+              Figure 13 (left). NO2 anomaly vs. log(1 + ACLED events), all hromada-months. Click image for a larger view.<br>
+              Figure 14 (right). Local Lee's L clusters (p < 0.05), Mar–Dec 2022. Click image for a larger view.
+            </figcaption>
+          </figure>
+
+          <br>
+          <table class="c28"><tbody><tr class="c30"><td class="c10" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Model</span></p></td><td class="c14" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Desc.</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">n</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">R²</span></p></td><td class="c23" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Conflict (same month)</span></p></td><td class="c17" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Notes</span></p></td></tr><tr class="c19"><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M1</span></p></td><td class="c14" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Pooled, no controls</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">1,575</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.019</span></p></td><td class="c23" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−1.38 (p &lt; 0.001)</span></p></td><td class="c17" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">—</span></p></td></tr><tr class="c19"><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M2</span></p></td><td class="c14" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Hromada + month fixed effects</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">1,575</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.541</span></p></td><td class="c23" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−1.31 (p = 0.039)</span></p></td><td class="c17" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">—</span></p></td></tr><tr class="c30"><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M3</span></p></td><td class="c14" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M2 + last month's conflict + neighbours' conflict</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">1,518</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.488</span></p></td><td class="c23" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−0.29 (p = 0.584)</span></p></td><td class="c17" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Lag +0.63 (p = 0.218); neighbours −2.08 (p = 0.019)</span></p></td></tr><tr class="c19"><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M4</span></p></td><td class="c14" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">M2 + conflict × pre-war NO2</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">1,575</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.542</span></p></td><td class="c23" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−1.46 (p = 0.016)</span></p></td><td class="c17" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Interaction −0.98 (p = 0.158)</span></p></td></tr></tbody></table>
+          <br>
+          <p>The M2 looks promising, but similar to the other coefficients, it fails. Swapping ACLED for VIINA, the estimates are wekaned further and M2 is pushed past its significance:</p>
+          <table class="c28"><tbody><tr class="c8"><td class="c11" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Conflict measure (M2)</span></p></td><td class="c13" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">Coefficient</span></p></td><td class="c26" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">95% CI</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c15"><span class="c4 c3">p</span></p></td></tr><tr class="c8"><td class="c11" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">log(1 + ACLED events)</span></p></td><td class="c13" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−1.31</span></p></td><td class="c26" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−2.56 to −0.07</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.039</span></p></td></tr><tr class="c8"><td class="c11" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Any ACLED event (yes/no)</span></p></td><td class="c13" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−2.39</span></p></td><td class="c26" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−4.45 to −0.32</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.024</span></p></td></tr><tr class="c8"><td class="c11" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">log(1 + VIINA events)</span></p></td><td class="c13" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−0.80</span></p></td><td class="c26" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−1.68 to 0.08</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.076</span></p></td></tr><tr class="c8"><td class="c11" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">Any VIINA event (yes/no)</span></p></td><td class="c13" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−0.08</span></p></td><td class="c26" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">−2.30 to 2.14</span></p></td><td class="c10" colspan="1" rowspan="1"><p class="c0"><span class="c4 c5">0.943</span></p></td></tr></tbody></table>
+          <br>
+          <p>
+            After M2, Global Moran's I on the residuals is positive and significant (p&lt;0.05) in all 24 months, with a low of 0.14 in July 2022 and a high of 0.8 in December 2022 (see Figure 15). The residuals are spatially clustered, the neighboring hromadas share errors, and the p-values are way too small.
+          </p>
+
+          <figure class="figure">
+            <a href="https://github.com/asa-pao/projpolluflict/blob/main/data/results/leftover.png" target="_blank" rel="noopener noreferrer">
+              <img src="https://raw.githubusercontent.com/asa-pao/projpolluflict/refs/heads/main/data/results/leftover.png" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 15. Global Moran's I of M2 residuals by month (red means p&lt;0.05). Click image for a larger view.
+            </figcaption>
+          </figure>
+          <br>
+          <h4><em>What does it all mean?</em></h4>
+          <p>
+            The results from analysis in Parts I and II support H2: that at TROPOMI's resolution, and at the scale of the study, NO2 and other pollutants simply cannot measure conflict intensity and are largely unaffected by it. H1, suggesting that conflict and pollution share spatial patterns, is somewhat partially supported, but the affect is opposite of what was initially assumed. NO2 seems to track the front because it drops, regionally and not cell by cell. The one place where the two seem to coincide, is the SW front, and a potential future study could focus on this area to better understand the localized interactions between conflict and pollution.
+          </p>
+</section>
 
         <section class="section" id="next">
           <span class="section-label">Limitations</span>
-          <h2>The Return: Uncertainty + Questions + Next Steps</h2>
-          <p>There are many limitations to this exploratory project. Some of them include:</p>
-            <ul class="method-list">
-              <li><strong>Coverage:</strong> missing data + accuracy of observations</li>
-              <li><strong>Units:</strong> possible unit disparities</li>
-              <li><strong>Consistency:</strong> inconsistency with TOBS (time of observation specifically)</li>
+          <h2>Uncertainty + Questions + Next Steps</h2>
+          <p>Limitations? Many:</p>
+          <ul class="limitations-list">
+              <li><strong>Resolution:</strong> this is the leading culprit. Spatially, the coarse resolution of the products (19 km² per pixel for NO2) limits the ability to capture fine variations in pollution levels. Further, the single overpass once a day (in early afternoon) restricts the temporal resolution, potentially missing short-term pollution events (like NO2's short lifetime). Part I's windows were too gappy (for a lack of better terms), leading to incomplete or incomparable results. Part II's hromada-month means averaged the signals into oblivion, concealing any localized spikes or short-term variations. No scale worked here.</li>
+              <li><strong>Coverage:</strong> clouds run this show, deciding which days exist and which do not. SO2 lost its winter data, Cluster 9 had msising days, and pixels were frequently missing. Further, a winter month mean built from a handful of days would have the same weight as a summer month mean built from almost every day. This imbalance ia likely skewing the results and reducing the reliability of the monthly means.</li>
+              <li><strong>Event data:</strong> ACLED and VIINA are both built from news and reports, and as such, are subject to reporting biases, delays, and inaccuracies. Both are known to be underreported and misclassified in cases of low media coverage or remote regions, affecting the reliability of the conflict data and leading to a natural clustering near urban areas (Miller et al., 2022; Sweet, 2025).</li>
+              <li><strong>Spatial dependence:</strong> M2's residuals are clustered in every single month (Moran's I = 0.14 to 0.8), indicating that there is significant spatial autocorrelation. This is further conveyed by the suspiciously high p-values and optimistic standard errors.</li>
           </ul>
-          <p>The coverage of TOBS at Paradise could skew our data significantly. For example, if observations are recorded less in winter due to extreme weather or a different times of the day, perhaps our averages might not accurately represent the actual average annual temperature (inconsistency and missing data). Units could also play a contributing factor. Data is stored in the API in tenths of degrees Celsius, but perhaps early observations could have been recorded in fahrenheit and then converted. This creates accuracy concerns as we do not know how the conversion (if it existed) was carried out, nor do we know the accuracy of the temperature observation device. Next steps could include interpolating our data temporally, transforming our data, or changing methods to reduce the effects of our anomaly. However, we must be careful to avoid cherry-picking or altering our data in a way that may be misinformative.</p>
-          <br> <br>
-          <p>--> I got a little fixated on graphic design here, the maps are made with this cool js program called leaflet, there's a few methods to making py maps and then exporting them to leaflet, but this one was made from a template and then adjusted in js to show detail for Paradise station and Rainier summit. I have a bit of basic documentation in my maps folder under assets, check out my github!</p>
-        </section>
+          <br>
+          <p>Questions:</p>
+          <ul class="questions-list">
+              <li>Is the observed drop in NO2 from industry, depopulation, or other factors (like power loss)?</li>
+              <li>Why is the SW front behaving differently compared to other regions? And so promising?</li>
+              <li>What's behind the October 26th, 2024 streak?</li>
+          </ul>
+          <br>
+          <p>Potential Next Steps:</p>
+          <ul class="steps-list">
+              <li>Balance worlds of disaggregation and aggregation. A finer temporal resolution paired with a coarser spatial aggregation might be more significant.</li>
+              <li>Check all clusters and pollutants, even if not promising, there may be something here...</li>
+              <li>Refit M2 as a spatial lag model or use Conley errors to account for potential dependence.</li>
+          </ul>
+       </section>
 
         <section class="section" id="references">
           <span class="section-label">Sources</span>
           <h2>Data + References</h2>
+          <p>Data sources:</p>
           <ol class="reference">
-            <li>
-              Driedger, C. L. “Glaciers on Mount Rainier.” <em>USGS</em>, 92–474, U.S. Geological Survey, Department of the Interior, 1993, wa.water.usgs.gov/pubs/fs/fs_rainier.html.
-            </li>
-            <li>
-              Greenberg, H. "Mount Rainier National Park Bare Earth LIDAR DEM." <em>University of Washington Department of Earth Sciences</em>, 2021, https://pugetsoundlidar.ess.washington.edu/lidardata/restricted/filegeodatabase/mtrainierNP/index.html
-            </li>
-            <li>
-              National Centers for Environmental Information (NCEI), NOAA.
-              <em>Global Historical Climatology Network – Daily (GHCN-Daily), Version 3. </em>
-              https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00861
-            </li>
-            <li>
-              Wolf, Frederick. “Climate Change and the Retreating Glaciers of Mount Rainier, Washington: Is there Evidence of Global Warming in the Local Temperature, Rainfall or Snowfall Record?” <em>USGS</em>, Jan. 2014, https://doi.org/10.13140/2.1.4640.5765.
-            </li>
+            <li>ACLED. (2025). <em>Armed Conflict Location &amp; Event Data: Ukraine curated data</em>. https://acleddata.com/curated/data-ukraine</li>
+            <li>Copernicus Sentinel-5P (processed by ESA). (2019–2024). <em>TROPOMI Level 3 NO2, CO and SO2, offline</em>, accessed via Google Earth Engine (<code>COPERNICUS/S5P/OFFL/L3_*</code>) and the Copernicus Data Space Ecosystem (Sentinel Hub).</li>
+            <li>Copernicus Atmosphere Monitoring Service. (2021–2023). <em>CAMS global near-real-time forecasts</em>, accessed via Google Earth Engine (<code>ECMWF/CAMS/NRT</code>). Contains modified Copernicus Atmosphere Monitoring Service information.</li>
+            <li>OCHA. (2024). <em>Ukraine – Subnational administrative boundaries (COD-AB)</em>. Humanitarian Data Exchange. https://data.humdata.org/dataset/cod-ab-ukr</li>
+            <li>Runfola, D., et al. (2020). geoBoundaries: A global database of political administrative boundaries. <em>PLoS ONE, 15</em>(4), e0231866. https://doi.org/10.1371/journal.pone.0231866</li>
+            <li>DeepStateMap. (2022–2025). <em>DeepState map data archive</em>. https://github.com/cyterat/deepstate-map-data</li>
+            <li>Zhukov, Y. M. (2023). Near-real time analysis of war and economic activity during Russia's invasion of Ukraine. <em>Journal of Comparative Economics, 51</em>(4), 1232–1243. (VIINA data: https://github.com/zhukovyuri/VIINA)</li>
+            <li>Gorelick, N., Hancher, M., Dixon, M., Ilyushchenko, S., Thau, D., &amp; Moore, R. (2017). Google Earth Engine: Planetary-scale geospatial analysis for everyone. <em>Remote Sensing of Environment, 202</em>, 18–27. https://doi.org/10.1016/j.rse.2017.06.031</li>
           </ol>
-          
+          <br>
+          <p>
+            References & Sources used:
+          </p>
+          <ol class="reference">
+            <li>Draxler, R. R., McQueen, J. T., &amp; Stunder, B. J. (1994). An evaluation of air pollutant exposures due to the 1991 Kuwait oil fires using a Lagrangian model. <em>Atmospheric Environment, 28</em>(13), 2197–2210. https://doi.org/10.1016/1352-2310(94)90360-3</li>
+            <li>Fioletov, V., McLinden, C. A., Griffin, D., Theys, N., Loyola, D. G., Hedelt, P., Krotkov, N. A., &amp; Li, C. (2020). Anthropogenic and volcanic point source SO2 emissions derived from TROPOMI on board Sentinel-5 Precursor: First results. <em>Atmospheric Chemistry and Physics, 20</em>(9), 5591–5607. https://doi.org/10.5194/acp-20-5591-2020</li>
+            <li>Krampe, F., Kreutz, J., &amp; Ide, T. (2025). Armed conflict causes long-lasting environmental harms. <em>Environment and Security, 4</em>(1), 3–17. https://doi.org/10.1177/27538796251323739</li>
+            <li>Landay, J. (2023, December 12). U.S. intelligence assesses Ukraine war has cost Russia 315,000 casualties -source. <em>Reuters</em>.</li>
+            <li>Lange, K., Richter, A., &amp; Burrows, J. P. (2022). Variability of nitrogen oxide emission fluxes and lifetimes estimated from Sentinel-5P TROPOMI observations. <em>Atmospheric Chemistry and Physics, 22</em>(4), 2745–2767. https://doi.org/10.5194/acp-22-2745-2022</li>
+            <li>Lappe, R., Calovi, M., &amp; Winther, H. (2025). The view from somewhere: What remote sensing still has to learn about the satellite gaze. <em>Progress in Physical Geography: Earth and Environment, 50</em>(2), 266–280. https://doi.org/10.1177/03091333251409690</li>
+            <li>Malytska, L., Ladstätter-Weißenmayer, A., Galytska, E., &amp; Burrows, J. P. (2023). Assessment of environmental consequences of hostilities: Tropospheric NO2 vertical column amounts in the atmosphere over Ukraine in 2019–2022. <em>Atmospheric Environment, 318</em>, 120281. https://doi.org/10.1016/j.atmosenv.2023.120281</li>
+            <li>Mao, Y., Ju, W., Wang, H., Liu, L., Wang, H., Feng, S., Jia, M., &amp; Jiang, F. (2025). Inversion-based assessment of anthropogenic NOx emission changes in Ukraine during the 2022–2023 war using TROPOMI satellite data. <em>Atmospheric Chemistry and Physics, 25</em>(21), 14187–14204. https://doi.org/10.5194/acp-25-14187-2025</li>
+            <li>Martínez-Alonso, S., et al. (2020). 1.5 years of TROPOMI CO measurements: Comparisons to MOPITT and ATom. <em>Atmospheric Measurement Techniques, 13</em>(9), 4841–4864. https://doi.org/10.5194/amt-13-4841-2020</li>
+            <li>Miller, E., Kishi, R., Raleigh, C., &amp; Dowd, C. (2022). An agenda for addressing bias in conflict data. <em>Scientific Data, 9</em>(1), 593.</li>
+            <li>Porter, E., Scott, R. B., Wood, T. J., &amp; Zhandayeva, R. (2024). Correcting misinformation about the Russia-Ukraine War reduces false beliefs but does not change views about the War. <em>PLoS ONE, 19</em>(9), e0307090. https://doi.org/10.1371/journal.pone.0307090</li>
+            <li>Sweet, R. (2025). Knowing what we don't: The fundamental problem of data quality in conflict research—and methodological solutions. <em>Journal of Conflict Resolution, 70</em>(1), 140–169. https://doi.org/10.1177/00220027251325877</li>
+            <li>Theys, N., et al. (2021). A sulfur dioxide Covariance-Based Retrieval Algorithm (COBRA): Application to TROPOMI reveals new emission sources. <em>Atmospheric Chemistry and Physics, 21</em>(22), 16727–16744. https://doi.org/10.5194/acp-21-16727-2021</li>
+          </ol>
         </section>
       </article>
 
@@ -280,9 +853,8 @@
     </div>
 
     <footer>
-      <span>EARTH SCIENCES PROJECTS / CLIMATE POST</span>
-      <span>by asa-pao</span>
+      <span>PROJECTS / DONETSK POLLUTION</span>
+      <span><a href="https://asa-pao.github.io/">by asa-pao</a></span>
     </footer>
   </div>
-</body>
-</html>
+</body></html>
