@@ -84,6 +84,27 @@
     .reference li { padding-left: 4px; margin-bottom: 12px; overflow-wrap: anywhere; }
     footer { border-top: 1px solid var(--ink); padding: 18px 0 30px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 20px; }
     .status { display: inline-block; border: 1px solid var(--ink); padding: 3px 7px; font-size: 10px; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+        table {
+      border-collapse: collapse; /* clean lines */
+      width: 100%;
+    }
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd; /* horizontal divider */
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    pre {
+      background-color: #e8e8e8;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px; line-height: 1.15; font-weight: 400;
+    }
     @media (max-width: 800px) {
       .page { padding: 0 20px; }
       .hero { padding: 54px 0 34px; }
@@ -120,14 +141,14 @@
 
     <!-- no class assigned, might change later? was using hero, but spacing and bottom line ended up being more visually challenging than helpful -->
     <header class="">
-      <img src="https://asa-pao.github.io/assets/imgs/peak.webp" style="width:100%">
+      <img src="https://asa-pao.github.io/assets/imgs/donetsk_SARw.webp" style="width:100%">
       <div style="height: 25px;"></div>
       <h1>Analyzing NDVI Changes in Donetsk, Ukraine</h1>
       <p class="dek">
         Using Sentinel-2 imagery to see how NDVI over cropland changed after the 2022 invasion, comparing a site in Donetsk with one in Dnipro oblast.
       </p>
       <div class="hero-meta">
-        <span>SW of Vuhledar (Donetsk) vs Sofiivka area (Dnipro)</span>
+        <span>Vuhledar (Donetsk) vs Sofiivka (Dnipro)</span>
         <span>Sentinel-2 L2A, April-August 2021-2024</span>
         
       </div>
@@ -137,26 +158,21 @@
       <article>
         <section class="section" id="question">
           <span class="section-label">Research question</span>
-          <h2>What do the observations illustrate over time?</h2>
+          <h2>How has cropland changed since the 2022 invasion of Ukraine?</h2>
           <p class="lead">
-            This project begins with the question: how have recorded
-            temperatures (TOBS or Temperature at the Time of Observation) at the Paradise weather station varied over its available observations? Does it suggest a warming trend?
+            This project begins with the question: How has cropland changed since the 2022 invasion of Ukraine, and can a simple NDVI comparison show it?
           </p>
-          <p>The paradise sits on Mount Rainier’s southern slopes, just below the summit at 1650 meters and within a steep, mountanous environment. See map below for spatial context. I hypothesize that due to global increasing temperatures, data will show a slight increase in temperature.</p>
+          <p>The study sites are located in Donetsk and Dnipro oblasts, with the Donetsk site situated southwest of Vuhledar and the Dnipro site near Sofiivka. See map below for spatial context. I hypothesize that NDVI will show a decline in cropland health in Donetsk post-invasion, while Dnipro will serves as a control and remain consistent throughout.</p>
           
         </section>
 
         <section class="section" id="map">
-          
-          
-          <p>However, one must note the difference in elevation between the summit of Mt. Rainier and the paradise station (Mt. Rainier Summit: 4,392m, Paradise Station: 1650m). The difference matters because within 2742 meters, local conditions can drastically change. In other words, temperatures in this study reflect solely Paradise Station, not temperatures across the whole mountain. As such, no inference can be made on how the mountain as a whole is experiencing a changing climate, although recent LiDAR suggests a change (Greenberg, 2021). &lt;br&gt; It cannot by itself describe the full
-            elevation gradient, the differences between slopes, or conditions
-            at the summit. Those questions would require additional stations,
-            gridded climate products, or a separate elevation-based analysis.</p>
+          <p>Eastern Ukraine sits on chernozem, a black soil that makes the region some of the most productive cropland in the world (European Soil Database v2.0, 2006). Since the full-scale invasion in February 2022, Donetsk oblast has been one of the most intense conflict in Ukraine. This project compares NDVI values of fields in Vuhledar, Donetsk, with similar cropland near Sofiivka in Dnipro oblast, acting as a control (randomly picked via google maps).</p>
+          <p>Credit owed where owed: the idea comes from Wagner et al. (2025), a paper that mapped cropland cultivation, abandonment and recultivation across war-affected Ukraine. I am no great researcher, and as such, this is a much smaller and simpler version of their work.</p>
           <figure class="figure">
-            <iframe src="https://asa-pao.github.io/assets/maps/rain_para_sm_map.html" title="Topographic map of Mt. Rainier and the NOAA Paradise station" loading="lazy"></iframe>
+            <iframe src="https://asa-pao.github.io/assets/maps/UKR_map2.html" title="Topographic map of the study sites in Ukraine" loading="lazy"></iframe>
             <figcaption>
-              Figure 1. Topographic Map of the NOAA Paradise Station in regards to the surrounding terrain and Mt. Rainier Summit.
+              Figure 1. Topographic Map of the study sites in Donetsk and Dnipro oblasts, Ukraine.
             </figcaption>
           </figure>
           <p></p>
@@ -164,79 +180,84 @@
 
         <section class="section" id="data">
           <span class="section-label">About the Data</span>
-          <h2>Preparing: NOAA + Daily Temperature Records</h2>
-          <p>This study pulls daily observations for station <code>USC00456898</code> from NOAA’s National Centers for Environmental Information (NCEI), using the Daily Summaries service (API). This project speifically looks at all data from January 1, 1917 through January 1, 2026. It should be noted that this is simply the request window, not the extent of all data (not all days contain observations).</p>
-          <p>The data was then filtered to the field <code>TOBS</code> and converted to Celsius (<code>tempC</code>). Before graphing, the series was resampled into annual means (this helps with the inconsistencies within the TOBS sampling). Observe the brief overview of the data used below:</p>
+          <h2>Sentinel-2 L2A Imagery</h2>
+          <p>This study uses Sentinel-2 Level-2A imagery, pulled for free from the Earth Search catalogue on AWS. For each study area, I took the clearest image per month during the April to August season (Motomura, 2026), the main growing season, for 2021 (pre-invasion) and for 2022, 2023 and 2024. Imagery was at 40m resolution.</p>
+          <p>The imagery was then processed to extract NDVI values for the fields of interest. NDVI was calculated using the standard formula: <br><code>(NIR - RED) / (NIR + RED)</code><br>Before graphing, the series was converted to annual means to account for potential variations due to date of acquisition. Observe a brief overview of the data used below:</p>
           <dl class="metadata">
-            <div><dt>Dataset/Source</dt><dd>NOAA / NCEI Global Historical Climatology Network: Daily (GHCN)</dd></div>
-            <div><dt>Station ID</dt><dd>USC00456898</dd></div>
-            <div><dt>Field Explored</dt><dd>Temperature at the Time of Observation (TOBS)</dd></div>
-            <div><dt>Temporal Range</dt><dd>01/01/1917 - 01/01/2026</dd></div>
-            
+            <div><dt>Dataset/Source</dt><dd>Sentinel-2 Level-2A (ESA/Copernicus)</dd></div>
+            <div><dt>Spatial Resolution</dt><dd>40m</dd></div>
+            <div><dt>Temporal Range</dt><dd>April - August, 2021-2024</dd></div>
+            <div><dt>Fields Explored</dt><dd>NDVI</dd></div>
           </dl>
         </section>
 
         <section class="section" id="method">
           <span class="section-label">Methods</span>
-          <h2>The Approach: How to get there</h2>
-          <ol>
-            <li>Retrieve Daily Observations from NOAA/NCEI</li>
-            <li>Load data into Pandas (py) DataFrame</li>
-            <li>Parse dates, converting date field to datetime format and set it as the index</li>
-            <li>Select TOBS (Temperature at the Time of Observation)</li>
-            <li>Convert TOBS to Celsius following the encoding/format used in GHCN daily</li>
-            <li>Aggregate the data by year (average)</li>
-            <li>Plot results</li>
-          </ol> 
+          <h2>A very simple NDVI Comparison in Python</h2>
+          <ol class="method-list">
+            <li>Somewhat randomly selected two study sites. One in Donetsk (Vuhledar) and one in Dnipro oblast (Sofiivka) as a control</li>
+            <li>Used the Earth Search catalogue for Sentinel-2 images for each month, April to August, 2021-2024</li>
+            <li>Masked out cloud, shadow, water and snow, then calculate NDVI for every pixel per recommendations</li>
+            <li>Took the highest NDVI of each season (the "seasonal peak") and subtracted 2021 to get the change (dNDVI)</li>
+            <li>Plotted the average NDVI per month as season curves for each year to visualize in a graph</li>
+            <li>Calculated the season swing (highest minus lowest NDVI) and classified pixels with a swing under 0.3 "flat" or "abandoned." Derived from Wagner et al. (2025)</li>
+            <li>Compared the share of flat pixels between the two areas for each year</li>
+          </ol>
         </section>
 
 
         <!-- figure 2-->
         <section class="section" id="limits">
           <span class="section-label">Results</span>
-          <h2>The Summit: Findings + Discussion</h2>
+          <h2>Findings + Discussion</h2>
           <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_graph.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_graph.svg" style="width:100%">
+            <a href="https://asa-pao.github.io/assets/imgs/ndvi_max_output.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/ndvi_max_output.webp" style="width:100%">
             </a>
             <figcaption>
-              Figure 2. A graph of annual temperature averages (c) over time, 1917-2025.
+              Figure 2. A map of peak NDVI per month for each year for each study site, 2021-2024. Darker green means a higher vegetation index.
             </figcaption>
           </figure>
 
-          <!--text sub figure 2-->
-          <p>Figure 2 (above) shows the changes in average TOBS (C) over time. Note that no positive trend results from this data, and in fact, when a trend line is computed, we get a negative slope: 
-            $$-5.56576e^{-0.6}x +3.64205$$</p>
-          <i>P-value of 0.742006 (not statistically significant).</i>
-          <br><br>
-          <p>While contradictory to our understanding of climate change (warming of the globe), we must consider the factors influencing this calculation. As figure 2 illustrates, there are large extremes throughout that may be influencing this result, especially if weight the graph by the x value (time). From 1916 to 1970, we can observe a large rounded increase in average annual temperatures. This is likely due to the large increases in aerosol from WWII as well as natural cycles. <a href="https://wa.water.usgs.gov/pubs/fs/fs_rainier.html" target="_blank" rel="noopener">An article</a> by C.L. Driedger and the USGS notes that glacial melt was slow until 1920, rapidly melting through 1950 as a result of the Little Ice Age. From 1960-1980, Driedger notes that glaciers on Mt. Rainier actually advanced as a result of high snowfall. These factors heavily impact our annual temperature averages and are likely the culprits behind the misleading negative slope of our trend line. Figure 3 is used to highlight the extremes: 1916 with the lowest TOBS average (possibly a miscalculation due to limited records), and 1949 with the highest annual TOBS average. The right two columns are used to show the change between the most reliable and earliest annual TOBS average and the most recent and reliable annual TOBS average:</p>
-          <!-- figure 3-->
           <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_chart.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_chart.svg" style="width:70%">
+            <a href="https://asa-pao.github.io/assets/imgs/dndvi.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/dndvi.webp" style="width:100%">
             </a>
             <figcaption>
-              Figure 3. A bar chart highlighting key annual temperature averages (c): 1916, 1917, 1949, 2025.
+              Figure 3. A map of the change in NDVI (dNDVI) per month for each year for each study site, 2021-2024. Darker green means a higher vegetation index.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/graph.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/graph.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 4. A graph of the mean NDVI for each study site, 2021-2024. Darker green means a higher vegetation index.
+            </figcaption>
+          </figure>
+
+          <figure class="figure">
+            <a href="https://asa-pao.github.io/assets/imgs/seasonal_ampl.webp" target="_blank" rel="noopener noreferrer">
+              <img src="https://asa-pao.github.io/assets/imgs/seasonal_ampl.webp" style="width:100%">
+            </a>
+            <figcaption>
+              Figure 5. A map adjusted for seasonal amplitude of NDVI for each study site, 2021-2024. Darker green means more likely "flat" or "abandoned". Using a simpler but the same method from Wagner et al. (2025).
             </figcaption>
           </figure>
           
-          <!-- more text????? -->
-          <p>While the results are mathematically inconclusive, the difference between 1917 and 2025 suggest that a warming climate is plausible. In an attempt to re-analyze this, another figure was made limiting data: </p>
-          
-          <!-- figure 4-->
-          <figure class="figure">
-            <a href="https://asa-pao.github.io/assets/imgs/rain_graph_sm.svg" target="_blank" rel="noopener noreferrer">
-              <img src="https://asa-pao.github.io/assets/imgs/rain_graph_sm.svg" style="width:100%">
-            </a>
-            <figcaption>
-              Figure 4. A graph of annual temperature averages (c) over time with a trend line shown, 1970-2025.
-            </figcaption>
-          </figure>
-          <p>Now, our trend line calculations result with a positive slope:</p>
-          $$0.00017646x-3.4644$$
-          <i>P-value of <0.0001 (statistically significant) and R-Squared of 0.522855.</i>
-          <br><br>
-          <p>With the anomaly removed, we can observe global warming post-Little Ice Age and post-WWII with a rate of 0.00017646 C per year.</p>
+          <table class="results-table">
+            <thead><tr><th>Year</th><th class="num">Study (Vuhledar)</th><th class="num">Control (Dnipro)</th></tr></thead>
+            <tbody>
+              <tr><td>2021 (baseline)</td><td class="num">3%</td><td class="num">13%</td></tr>
+              <tr><td>2022</td><td class="num">25%</td><td class="num">24%</td></tr>
+              <tr><td>2023</td><td class="num">54%</td><td class="num">32%</td></tr>
+              <tr><td>2024</td><td class="num">61%</td><td class="num">22%</td></tr>
+            </tbody>
+          </table>
+          <br>
+          <p>For Vuhledar, the share of flat/abandoned cropland went from about 3% before the invasion to just over 60% by 2024. The Dnipro control went up and down but stayed between 13% and 32%, averaging around 23% with a peak in 2023. The control stayed fairly consistent and the study area didn't, so something is clearly happening to cropland near Vuhledar. Interestingly, 2023 had a higher average peak NDVI in Vuhledar than the 2021 baseline. Its season curve is high but flat, though, which suggests that weeds are likely taking over unfarmed fields rather than a real crop. Wagner et al. (2025) saw a similar curve in their work and pointed to sudden weed growth as a plausible cause.</p>
+
         </section>
 
         <section class="section" id="next">
@@ -244,13 +265,11 @@
           <h2>The Return: Uncertainty + Questions + Next Steps</h2>
           <p>There are many limitations to this exploratory project. Some of them include:</p>
             <ul class="method-list">
-              <li><strong>Coverage:</strong> missing data + accuracy of observations</li>
-              <li><strong>Units:</strong> possible unit disparities</li>
-              <li><strong>Consistency:</strong> inconsistency with TOBS (time of observation specifically)</li>
+              <li><strong>Simplicity of project:</strong> I used a simple threshold of 0.3, instead of a trained classifer, so "flat" is a rough estimate and may not capture all technical nuances of the cropland.</li>
+              <li><strong>Small sample:</strong> only two ~10km study areas were analyzed and only one single image per month. While learning Sentinel-2 was a good investment of time, it limited time to building a better sample size and running a more robust analysis.</li>
+              <li><strong>Lack of weather considerations:</strong> drought, abnormal temperatures/rainfall, fallowing, etc. can all affect cropland growth and NDVI measurements. I did not account for these factors in my analysis.</li>
           </ul>
-          <p>The coverage of TOBS at Paradise could skew our data significantly. For example, if observations are recorded less in winter due to extreme weather or a different times of the day, perhaps our averages might not accurately represent the actual average annual temperature (inconsistency and missing data). Units could also play a contributing factor. Data is stored in the API in tenths of degrees Celsius, but perhaps early observations could have been recorded in fahrenheit and then converted. This creates accuracy concerns as we do not know how the conversion (if it existed) was carried out, nor do we know the accuracy of the temperature observation device. Next steps could include interpolating our data temporally, transforming our data, or changing methods to reduce the effects of our anomaly. However, we must be careful to avoid cherry-picking or altering our data in a way that may be misinformative.</p>
-          <br> <br>
-          <p>--> I got a little fixated on graphic design here, the maps are made with this cool js program called leaflet, there's a few methods to making py maps and then exporting them to leaflet, but this one was made from a template and then adjusted in js to show detail for Paradise station and Rainier summit. I have a bit of basic documentation in my maps folder under assets, check out my github!</p>
+          <p>Given these limitations, the results should be considered limmited. I hope to exapnd this, adding more study sites across the chernozem belt, and potentially more images per month or even a true crop classification LM like the one used by Wagner et al. (2025).</p>
         </section>
 
         <section class="section" id="references">
@@ -258,29 +277,33 @@
           <h2>Data + References</h2>
           <ol class="reference">
             <li>
-              Driedger, C. L. “Glaciers on Mount Rainier.” <em>USGS</em>, 92–474, U.S. Geological Survey, Department of the Interior, 1993, wa.water.usgs.gov/pubs/fs/fs_rainier.html.
+              Adebayo, A. D., Nakalembe, C., Skakun, S., Frimpong, D. B., Ginsburg, A., Gadhiya, Y. H., Adjei, M., Kerner, H., &amp; Becker-Reshef, I. (2026). Optimizing satellite-based cropland area estimation through integrated map accuracy assessment and stratified sampling design across six African countries. <em>International Journal of Applied Earth Observation and Geoinformation, 148</em>, 105223. https://doi.org/10.1016/j.jag.2026.105223
             </li>
             <li>
-              Greenberg, H. "Mount Rainier National Park Bare Earth LIDAR DEM." <em>University of Washington Department of Earth Sciences</em>, 2021, https://pugetsoundlidar.ess.washington.edu/lidardata/restricted/filegeodatabase/mtrainierNP/index.html
+              Landsat normalized difference vegetation index. (n.d.). USGS. https://www.usgs.gov/landsat-missions/landsat-normalized-difference-vegetation-index
             </li>
             <li>
-              National Centers for Environmental Information (NCEI), NOAA.
-              <em>Global Historical Climatology Network – Daily (GHCN-Daily), Version 3. </em>
-              https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00861
+              Motomura, K. (2026, October 26). Seasonal Crop Monitoring with NDVI Time Series: From Planting to Harvest. <em>Off-Nadir Lab</em>. https://offnadir-delta.com/blog/crop-season-monitoring-ndvi-time-series
             </li>
             <li>
-              Wolf, Frederick. “Climate Change and the Retreating Glaciers of Mount Rainier, Washington: Is there Evidence of Global Warming in the Local Temperature, Rainfall or Snowfall Record?” <em>USGS</em>, Jan. 2014, https://doi.org/10.13140/2.1.4640.5765.
+              OCHA. (n.d.). <em>Ukraine subnational administrative boundaries</em>. Humanitarian Data Exchange. https://data.humdata.org
+            </li>
+            <li>
+              Sentinel-2 Level-2A imagery, European Space Agency / Copernicus, accessed through Earth Search (Element 84) on AWS Open Data. https://earth-search.aws.element84.com/v1
+            </li>
+            <li>
+              Wagner, J., Nair, S. S., Skakun, S., Duncan, E. C., Li, F., Oliinyk, O., Nerry, F., Rehbinder, J., &amp; Becker-Reshef, I. (2025). Monitoring cropland cultivation, abandonment, fallowing and recultivation dynamics with regard to conflict intensity in war-affected Ukraine. <em>Science of Remote Sensing, 12</em>, 100326. https://doi.org/10.1016/j.srs.2025.100326
             </li>
           </ol>
-          
+
         </section>
       </article>
 
-      
+
     </div>
 
     <footer>
-      <span>EARTH SCIENCES PROJECTS / CLIMATE POST</span>
+      <span>EARTH SCIENCES PROJECTS / NDVI CHANGE IN DONETSK</span>
       <span>by asa-pao</span>
     </footer>
   </div>
